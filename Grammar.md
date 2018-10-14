@@ -2,8 +2,9 @@ The following describes the grammar of the language that is under development.  
 
 ```text
 module
-    : declaration*
+    : declaration* EOF
     ;
+
 
 declaration
     : 'typealias' UpperID '=' type
@@ -13,24 +14,62 @@ declaration
     | LowerID+ ( '|' expression '=' expression)+
     ;
 
+
 typeConstructor
-    : UpperID ( {notStartOfLine()}? type) *
+    : UpperID type*
     ;
 
+
 expression
+    : caseExpression
+    ;
+
+caseExpression
     : 'case' expression 'of' caseItem+
-    | expression op=('*' | '/') expression
-    | expression op=('+' | '-') expression
-    | expression op=('==' | '!=' | '<=' | '<' | '>=' | '>') expression
-    | expression op='&&' expression
-    | expression op='||' expression
-    | '\\' LowerID+ '->' expression
-    | 'if' expression 'then' expression 'else' expression
-    | term ( term )*
+    | multiplicativeExpression
     ;
 
 caseItem
     : pattern '->' expression
+    ;
+
+multiplicativeExpression
+    : additiveExpression ('*' | '/') additiveExpression
+    | additiveExpression
+    ;
+
+additiveExpression
+    : relationOpExpression ('+' | '-') relationOpExpression
+    | relationOpExpression
+    ;
+
+relationOpExpression
+    : booleanAndExpression ('==' | '!=' | '<=' | '<' | '>=' | '>') booleanAndExpression
+    | booleanAndExpression
+    ;
+
+booleanAndExpression
+    : booleanOrExpression '&&' booleanOrExpression
+    | booleanOrExpression
+    ;
+
+booleanOrExpression
+    : lambdaExpression '||' lambdaExpression
+    | lambdaExpression
+    ;
+
+lambdaExpression
+    : '\\' LowerID+ '->' expression
+    | ifExpression
+    ;
+
+ifExpression
+    : 'if' expression 'then' expression 'else' expression
+    | callExpression
+    ;
+
+callExpression
+    : term+
     ;
 
 term
@@ -42,32 +81,50 @@ term
     | '!' expression
     | LowerID
     | UpperID
-    | '(' ')'
+    | '()'
     ;
 
+
 pattern
+    : constructorPattern
+    ;
+
+constructorPattern
+    : UpperID constructorArgumentPattern*
+    | termPattern
+    ;
+     
+constructorArgumentPattern
+    : UpperID
+    | termPattern
+    ;
+
+termPattern
     : ConstantInt
     | 'True'
     | 'False'
     | ConstantString
-    | '(' ')'
+    | '()'
     | LowerID
-    | UpperID pattern*
     | '(' pattern ')'
     ;
 
+
 type
+    : adtType ( '->' type )+
+    ;
+
+adtType
+    : UpperID adtType*
+    | termType
+    ;
+
+termType
     : LowerID
-    | UpperID
-    | '(' typeArgument ')'
-    | type '->' type
+    | '(' type ')'
     | '(' ')'
     ;
 
-typeArgument
-    : UpperID ( type )*
-    | type
-    ;
 
 LowerID
     : [a-z][a-zA-Z0-9_]*[']*
@@ -91,6 +148,7 @@ fragment ESC
 
 WS
     : [ \t\n]+ -> skip
+    ;
 ```
 
 Commentary:
