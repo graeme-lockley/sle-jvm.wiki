@@ -10,8 +10,8 @@ declaration
     : 'typealias' UpperID '=' type
     | 'type' UpperID LowerID* '=' typeConstructor ( '|' typeConstructor )*
     | LowerID ':' type
-    | LowerID+ '=' expression
-    | LowerID+ ( '|' expression '=' expression)+
+    | LowerID argumentPattern* '=' expression
+    | LowerID argumentPattern* ( '|' expression '=' expression)+
     ;
 
 
@@ -90,11 +90,11 @@ pattern
     ;
 
 constructorPattern
-    : UpperID constructorArgumentPattern*
+    : UpperID argumentPattern*
     | termPattern
     ;
      
-constructorArgumentPattern
+argumentPattern
     : UpperID
     | termPattern
     ;
