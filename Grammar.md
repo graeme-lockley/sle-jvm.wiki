@@ -59,7 +59,7 @@ booleanOrExpression
     ;
 
 lambdaExpression
-    : '\\' LowerID+ '->' expression
+    : '\\' argumentPattern+ '->' expression
     | ifExpression
     ;
 
