@@ -173,6 +173,20 @@ fragment ESC
     : '\\' ('"' | '\\')
     ;
 
+ImportURN
+    : ImportURNPrefix ":" ( ImportURNESC | ~[\\ \t\n] )*?
+    ;
+
+fragment ImportURNPrefix
+    : "file"
+    | "github"
+    ;
+
+fragment ImportURNESC
+    : '\\' (' ' | '\\' | '\n' | '\t\ )
+    ;
+
+
 WS
     : [ \t\n]+ -> skip
     ;
