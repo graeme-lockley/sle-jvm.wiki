@@ -26,6 +26,12 @@ import
     : 'import' ImportURN ( 'as' UpperID | ) ( 'exposing' '(' importName ( ',' importName ) ')' | )
     ;
 
+importName
+    : LowerID
+    | UpperID
+    | UpperID '(' ( '...' | UpperID ( ',' UpperID )* ')'
+    ;
+
  
 declaration
     : 'typealias' UpperID '=' type
