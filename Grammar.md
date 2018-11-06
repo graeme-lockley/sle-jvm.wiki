@@ -8,7 +8,6 @@ module
 
 export
     : 'export' exportedName ( ',' exportedName ) *
-    |
     ;
 
 exportedName
