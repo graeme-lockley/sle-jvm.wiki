@@ -2,10 +2,32 @@ The following describes the grammar of the language that is under development.  
 
 ```text
 module
-    : declaration* EOF
+    : export? imports declaration* EOF
     ;
 
 
+export
+    : 'export' exportedName ( ',' exportedName ) *
+    |
+    ;
+
+exportedName
+    : LowerID
+    | UpperID
+    | UpperID '(' ( '...' | UpperID ( ',' UpperID )* ')'
+    ;
+
+
+imports
+    : import ( import ) *
+    |
+    ;
+
+import
+    : 'import' ImportURN ( 'as' UpperID | ) ( 'exposing' '(' importName ( ',' importName ) ')' | )
+    ;
+
+ 
 declaration
     : 'typealias' UpperID '=' type
     | 'type' UpperID LowerID* '=' typeConstructor ( '|' typeConstructor )*
