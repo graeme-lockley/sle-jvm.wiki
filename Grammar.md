@@ -13,7 +13,7 @@ export
 exportedName
     : LowerID
     | UpperID
-    | UpperID '(' ( '...' | UpperID ( ',' UpperID )* ')'
+    | UpperID '(' '...' ')'
     ;
 
 
