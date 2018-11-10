@@ -23,7 +23,7 @@ imports
     ;
 
 import
-    : 'import' ImportURN ( 'as' UpperID | ) ( 'exposing' '(' importName ( ',' importName ) ')' | )
+    : 'import' ImportURN ( 'as' UpperID | ) ( 'exposing' importName ( ',' importName ) | )
     ;
 
 importName
