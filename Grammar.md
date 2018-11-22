@@ -11,21 +11,9 @@ export
     ;
 
 exportedName
-    : QualifiedLowerID
-    | QualifiedUpperID
-    | QualifiedUpperID '(' '...' ')'
-    ;
-
-
-QualifiedLowerID
     : LowerID
-    | UpperID '.' LowerID
-    ;
-
-
-QualifiedUpperID
-    : UpperID
-    | UpperID '.' UpperID
+    | UpperID
+    | UpperID '(' '...' ')'
     ;
 
 
@@ -162,6 +150,18 @@ termType
     : LowerID
     | '(' type ')'
     | '(' ')'
+    ;
+
+
+QualifiedLowerID
+    : LowerID
+    | UpperID '.' LowerID
+    ;
+
+
+QualifiedUpperID
+    : UpperID
+    | UpperID '.' UpperID
     ;
 
 
