@@ -11,9 +11,21 @@ export
     ;
 
 exportedName
+    : QualifiedLowerID
+    | QualifiedUpperID
+    | QualifiedUpperID '(' '...' ')'
+    ;
+
+
+QualifiedLowerID
     : LowerID
-    | UpperID
-    | UpperID '(' '...' ')'
+    | UpperID '.' LowerID
+    ;
+
+
+QualifiedUpperID
+    : UpperID
+    | UpperID '.' UpperID
     ;
 
 
@@ -106,8 +118,8 @@ term
     | 'False'
     | ConstantString
     | '!' expression
-    | LowerID
-    | UpperID
+    | QualifiedLowerID
+    | QualifiedUpperID
     | '()'
     ;
 
@@ -117,12 +129,12 @@ pattern
     ;
 
 constructorPattern
-    : UpperID argumentPattern*
+    : QualifiedUpperID argumentPattern*
     | termPattern
     ;
      
 argumentPattern
-    : UpperID
+    : QualifiedUpperID
     | termPattern
     ;
 
@@ -142,7 +154,7 @@ type
     ;
 
 adtType
-    : UpperID adtType*
+    : QualifiedUpperID adtType*
     | termType
     ;
 
