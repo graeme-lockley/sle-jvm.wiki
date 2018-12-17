@@ -14,6 +14,7 @@ exportedName
     : LowerID
     | UpperID
     | UpperID '(' '...' ')'
+    | operatorID
     ;
 
 
@@ -30,15 +31,31 @@ importName
     : LowerID
     | UpperID
     | UpperID '(' ( '...' | UpperID ( ',' UpperID )* ')'
+    | operatorID
+    ;
+
+
+operatorID
+    : '(' Op ')'
     ;
 
  
 declaration
     : 'typealias' UpperID '=' type
     | 'type' UpperID LowerID* '=' typeConstructor ( '|' typeConstructor )*
-    | LowerID ':' type
-    | LowerID argumentPattern* '=' expression
-    | LowerID argumentPattern* ( '|' expression '=' expression)+
+    | letDeclarationID ':' type
+    | letDeclarationID argumentPattern* '=' expression
+    | letDeclarationID argumentPattern* ( '|' expression '=' expression)+
+    ;
+
+
+letDeclarationID
+    : LowerID
+    | operatorDeclarationID
+    ;
+
+operatorDeclarationID
+    : '(' Op ConstantInt ( 'left' | 'right' | 'none' )  ')'
     ;
 
 
@@ -61,7 +78,7 @@ caseItem
     ;
 
 binaryOpExpression
-    : lambdaExpression ( op lambdaExpression )*
+    : lambdaExpression ( Op lambdaExpression )*
     ;
 
 lambdaExpression
