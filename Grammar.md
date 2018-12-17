@@ -53,36 +53,15 @@ expression
 
 caseExpression
     : 'case' expression 'of' caseItem+
-    | multiplicativeExpression
+    | binaryOpExpression
     ;
 
 caseItem
     : pattern '->' expression
     ;
 
-multiplicativeExpression
-    : additiveExpression ('*' | '/') additiveExpression
-    | additiveExpression
-    ;
-
-additiveExpression
-    : relationOpExpression ('+' | '-') relationOpExpression
-    | relationOpExpression
-    ;
-
-relationOpExpression
-    : booleanAndExpression ('==' | '!=' | '<=' | '<' | '>=' | '>') booleanAndExpression
-    | booleanAndExpression
-    ;
-
-booleanAndExpression
-    : booleanOrExpression '&&' booleanOrExpression
-    | booleanOrExpression
-    ;
-
-booleanOrExpression
-    : lambdaExpression '||' lambdaExpression
-    | lambdaExpression
+binaryOpExpression
+    : lambdaExpression ( op lambdaExpression )*
     ;
 
 lambdaExpression
