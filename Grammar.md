@@ -45,7 +45,7 @@ declaration
     | 'type' UpperID LowerID* '=' typeConstructor ( '|' typeConstructor )*
     | valueDeclarationID ':' type
     | valueDeclarationID argumentPattern* '=' expression
-    | valueDeclarationID argumentPattern* ( '|' expression '=' expression)+
+    | valueDeclarationID argumentPattern* ( '|' expression '=' expression )+
     ;
 
 
@@ -60,7 +60,7 @@ operatorDeclarationID
 
 
 typeConstructor
-    : UpperID type*
+    : UpperID ( termType | QualifiedUpperID )*
     ;
 
 
