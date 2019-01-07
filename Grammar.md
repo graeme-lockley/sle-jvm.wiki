@@ -115,12 +115,16 @@ pattern
 
 constructorPattern
     : QualifiedUpperID argumentPattern*
-    | termPattern
+    | consOperatorPattern
     ;
      
 argumentPattern
     : QualifiedUpperID
-    | termPattern
+    | consOperatorPattern
+    ;
+
+consOperatorPattern
+    : termPattern ( '::' termPattern )*
     ;
 
 termPattern
@@ -129,6 +133,7 @@ termPattern
     | 'False'
     | ConstantString
     | '()'
+    | '[' ( pattern ( ',' pattern )* )? ']'
     | LowerID
     | '(' pattern ')'
     ;
