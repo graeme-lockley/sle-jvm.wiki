@@ -131,10 +131,9 @@ termPattern
     | 'True'
     | 'False'
     | ConstantString
-    | '()'
     | '[' ( pattern ( ',' pattern )* )? ']'
     | LowerID
-    | '(' pattern ')'
+    | '(' ( pattern ( ',' pattern )* )? ')'
     ;
 
 
