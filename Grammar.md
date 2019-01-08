@@ -96,7 +96,7 @@ callExpression
     ;
 
 term
-    : '(' expression ')'
+    : '(' ( expression ( ',' expression )* )? ')'
     | ConstantInt
     | 'True'
     | 'False'
@@ -104,7 +104,6 @@ term
     | '!' expression
     | QualifiedLowerID
     | QualifiedUpperID
-    | '()'
     | '[' ( expression ( ',' expression )* )? ']'
     ;
 
