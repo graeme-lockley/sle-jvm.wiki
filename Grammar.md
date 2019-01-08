@@ -148,8 +148,7 @@ adtType
 
 termType
     : LowerID
-    | '(' type ')'
-    | '(' ')'
+    | '(' ( type ( ',' type )* )? ')'
     ;
 
 
