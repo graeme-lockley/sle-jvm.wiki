@@ -135,6 +135,7 @@ termPattern
     | '[' ( pattern ( ',' pattern )* )? ']'
     | LowerID
     | '(' ( pattern ( ',' pattern )* )? ')'
+    | '_'
     ;
 
 
