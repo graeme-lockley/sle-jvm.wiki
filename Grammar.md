@@ -97,6 +97,7 @@ callExpression
 
 term
     : '(' ( expression ( ',' expression )* )? ')'
+    | '(' Op ')'
     | ConstantInt
     | 'True'
     | 'False'
