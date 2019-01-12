@@ -43,7 +43,12 @@ operatorID
 declaration
     : 'typealias' UpperID '=' type
     | 'type' UpperID LowerID* '=' typeConstructor ( '|' typeConstructor )*
-    | valueDeclarationID ':' type
+    | letDeclaration
+    ;
+
+
+letDeclaration
+    : valueDeclarationID ':' type
     | valueDeclarationID argumentPattern* '=' expression
     | valueDeclarationID argumentPattern* ( '|' expression '=' expression )+
     ;
@@ -65,7 +70,12 @@ typeConstructor
 
 
 expression
-    : caseExpression
+    : letExpression
+    ;
+
+letExpression
+    : 'let' ( letDeclaration )* in letExpression
+    | caseExpression
     ;
 
 caseExpression
