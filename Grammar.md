@@ -116,6 +116,7 @@ term
     | QualifiedLowerID
     | QualifiedUpperID
     | '[' ( expression ( ',' expression )* )? ']'
+    | '{' ( LowerID '=' expression ( ',' LowerID '=' expression )* )? '}'
     ;
 
 
