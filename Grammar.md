@@ -102,7 +102,11 @@ ifExpression
     ;
 
 callExpression
-    : term+
+    : fieldProjectionExpression+
+    ;
+
+fieldProjectionExpression
+    : term ( '.' LowerID )*
     ;
 
 term
