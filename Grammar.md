@@ -166,6 +166,7 @@ adtType
 termType
     : LowerID
     | '(' ( type ( ',' type )* )? ')'
+    | '{' ( LowerID ':' type ( ',' LowerID ':' type )* )? '}'
     ;
 
 
