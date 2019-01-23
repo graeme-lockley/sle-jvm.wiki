@@ -120,7 +120,7 @@ term
     | QualifiedLowerID
     | QualifiedUpperID
     | '[' ( expression ( ',' expression )* )? ']'
-    | '{' ( LowerID '=' expression ( ',' LowerID '=' expression )* )? '}'
+    | '{' ( LowerID '|' )? ( LowerID '=' expression ( ',' LowerID '=' expression )* )? '}'
     ;
 
 
